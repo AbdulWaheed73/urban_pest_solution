@@ -1,0 +1,30 @@
+{
+  "_comment": "FALLBACK ONLY. These are curated, plausible long-tail queries for the niche — they are NOT measured search data. Nobody, including an LLM, knows their real search volume. The pipeline prefers live Google Search Console data (scripts/lib/gsc.mjs) whenever credentials are configured, because that is real measured demand. This bank exists so the pipeline still runs before GSC is wired up, or when GSC returns nothing new.",
+  "keywords": [
+    { "keyword": "how to get rid of cockroaches in kitchen", "category": "treatment" },
+    { "keyword": "signs of termite infestation in house", "category": "identification" },
+    { "keyword": "how to prevent termites in a new house", "category": "prevention" },
+    { "keyword": "how to get rid of rats in the house", "category": "treatment" },
+    { "keyword": "what attracts cockroaches to a clean house", "category": "prevention" },
+    { "keyword": "how to identify bed bug bites", "category": "identification" },
+    { "keyword": "how to check for bed bugs in a hotel room", "category": "identification" },
+    { "keyword": "is pest control safe for babies and pets", "category": "safety" },
+    { "keyword": "how long after pest control can i enter the house", "category": "safety" },
+    { "keyword": "how to keep mosquitoes away from house naturally", "category": "prevention" },
+    { "keyword": "why are there ants in my kitchen suddenly", "category": "identification" },
+    { "keyword": "how to get rid of drain flies", "category": "treatment" },
+    { "keyword": "monsoon pest control tips pakistan", "category": "seasonal" },
+    { "keyword": "how often should a restaurant do pest control", "category": "commercial" },
+    { "keyword": "pest control requirements for food business", "category": "commercial" },
+    { "keyword": "what is integrated pest management", "category": "prevention" },
+    { "keyword": "difference between fumigation and spray treatment", "category": "treatment" },
+    { "keyword": "how to store food to prevent pests", "category": "prevention" },
+    { "keyword": "signs of rodent infestation in a warehouse", "category": "commercial" },
+    { "keyword": "how to get rid of lizards in the house", "category": "treatment" },
+    { "keyword": "best time of year for termite treatment", "category": "seasonal" },
+    { "keyword": "how to seal entry points to stop pests", "category": "prevention" },
+    { "keyword": "are cockroaches a health hazard", "category": "safety" },
+    { "keyword": "how to prepare your house for pest control", "category": "safety" },
+    { "keyword": "why do mosquitoes increase after rain", "category": "seasonal" }
+  ]
+}

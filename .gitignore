@@ -32,7 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-.env.example
+!.env.example
+
+# content pipeline review queue — drafts are local until a human approves them
+/content/drafts/*.md
 
 # vercel
 .vercel

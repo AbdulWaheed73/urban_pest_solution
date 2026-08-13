@@ -169,3 +169,39 @@ export interface CartItem {
   product: Product;
   quantity: number;
 }
+
+export type BlogCategory =
+  | "prevention"
+  | "identification"
+  | "treatment"
+  | "commercial"
+  | "seasonal"
+  | "safety";
+
+/** Frontmatter of a post in content/blog/*.md. */
+export interface BlogFrontmatter {
+  title: string;
+  description: string;
+  category: BlogCategory;
+  date: string;
+  author: string;
+  tags: string[];
+  /**
+   * Who signed off on the facts, and when. Required: every published post is
+   * human-reviewed before it ships, and the byline has to be able to prove it.
+   */
+  reviewedBy: string;
+  reviewedOn: string;
+  /** Target search query this post answers. Used for pipeline dedup. */
+  keyword?: string;
+  faqs?: FAQ[];
+}
+
+export interface BlogPost extends BlogFrontmatter {
+  slug: string;
+  content: string;
+  readingMinutes: number;
+}
+
+/** Post fields available without parsing the body — for listings. */
+export type BlogPostMeta = Omit<BlogPost, "content">;

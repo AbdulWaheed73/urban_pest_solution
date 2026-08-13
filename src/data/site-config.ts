@@ -24,6 +24,7 @@ export const siteConfig: SiteConfig = {
     { label: "Residential", href: "/residential" },
     { label: "Pest Library", href: "/library" },
     { label: "Academy", href: "/academy" },
+    { label: "Blog", href: "/blog" },
     { label: "Shop", href: "/shop" },
     { label: "Contact", href: "/contact" },
   ],

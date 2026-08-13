@@ -1,6 +1,7 @@
 import { pestLibrary } from "@/data/pest-library";
 import { trainingSessions } from "@/data/academy";
 import { siteConfig } from "@/data/site-config";
+import { getAllPostMeta, categoryLabel } from "@/lib/blog";
 
 // Serves /llms.txt — a plain-text map of the site for AI crawlers / chatbots.
 // Follows the llms.txt convention (https://llmstxt.org). Generated from site
@@ -55,6 +56,23 @@ export function GET() {
     );
   }
   lines.push("");
+
+  const posts = getAllPostMeta();
+  if (posts.length > 0) {
+    lines.push("## Blog");
+    lines.push(
+      `${posts.length} articles on pest prevention, identification, and treatment. Every article is reviewed for technical accuracy by a named IPM professional before publication.`
+    );
+    lines.push(`- [Blog index](${baseUrl}/blog)`);
+    for (const post of posts) {
+      lines.push(
+        `- [${post.title}](${baseUrl}/blog/${post.slug}): ${post.description} (${categoryLabel(
+          post.category
+        )}; reviewed by ${post.reviewedBy} on ${post.reviewedOn})`
+      );
+    }
+    lines.push("");
+  }
 
   return new Response(lines.join("\n"), {
     headers: {

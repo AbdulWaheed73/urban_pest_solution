@@ -1,5 +1,5 @@
 import { siteConfig } from "@/data/site-config";
-import type { PestDetail, TrainingSession, Product, FAQ } from "@/types";
+import type { PestDetail, TrainingSession, Product, FAQ, BlogPostMeta } from "@/types";
 
 export const SITE_URL = "https://urbanpestsolution.com";
 
@@ -109,6 +109,30 @@ export function pestArticleSchema(pest: PestDetail) {
     publisher: { "@id": ORG_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     about: pest.scientificName,
+  };
+}
+
+/**
+ * Article — for a blog post. Emits `reviewedBy` as a distinct reviewer credit
+ * alongside the author. In a health-adjacent niche Google weighs demonstrable
+ * expert review, so the sign-off we enforce at build time is also declared here.
+ */
+export function blogArticleSchema(post: BlogPostMeta) {
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.description,
+    image: `${SITE_URL}/blog/${post.slug}/opengraph-image`,
+    datePublished: post.date,
+    dateModified: post.reviewedOn,
+    author: { "@type": "Person", name: post.author },
+    reviewedBy: { "@type": "Person", name: post.reviewedBy },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    keywords: post.tags.join(", "),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
   };
 }
 
