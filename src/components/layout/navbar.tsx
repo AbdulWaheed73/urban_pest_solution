@@ -9,6 +9,7 @@ import { Menu, Phone, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
 import { CartDrawer } from "@/components/shop/cart-drawer";
+import { SHOP_ENABLED } from "@/lib/features";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -80,7 +81,7 @@ export function Navbar() {
           >
             <Phone className="h-4 w-4" />
           </a>
-          <CartDrawer />
+          {SHOP_ENABLED && <CartDrawer />}
           <Button
             render={<Link href="/contact" />}
             className="bg-forest hover:bg-forest-dark text-white font-semibold rounded-xl px-4 lg:px-5 shadow-md shadow-forest/20 hover:shadow-forest/30 transition-all whitespace-nowrap"
@@ -93,7 +94,7 @@ export function Navbar() {
         {/* Mobile — cart + menu */}
         <Sheet open={open} onOpenChange={setOpen}>
           <div className="flex xl:hidden items-center gap-1">
-            <CartDrawer />
+            {SHOP_ENABLED && <CartDrawer />}
             <SheetTrigger className="inline-flex items-center justify-center rounded-xl p-2.5 hover:bg-black/5 transition-colors">
               <Menu className="h-5 w-5" />
               <span className="sr-only">Open menu</span>

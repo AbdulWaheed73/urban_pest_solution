@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { getIcon } from "@/lib/icons";
 import { Globe } from "lucide-react";
@@ -118,17 +118,6 @@ export function Footer() {
                   className="text-sm text-white/70 hover:text-forest transition-colors"
                 >
                   {siteConfig.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/5">
-                  <Mail className="h-4 w-4 text-forest" />
-                </div>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-sm text-white/70 hover:text-forest transition-colors"
-                >
-                  {siteConfig.email}
                 </a>
               </li>
             </ul>

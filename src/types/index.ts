@@ -138,7 +138,7 @@ export interface SiteConfig {
   companyName: string;
   tagline: string;
   phone: string;
-  email: string;
+  email?: string;
   address: string;
   businessHours: { day: string; hours: string }[];
   socialLinks: { platform: string; url: string; icon: string }[];

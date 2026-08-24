@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { pestLibrary } from "@/data/pest-library";
 import { trainingSessions } from "@/data/academy";
 import { getAllPostMeta } from "@/lib/blog";
+import { SHOP_ENABLED } from "@/lib/features";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://urbanpestsolution.com";
@@ -36,7 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    { url: `${baseUrl}/shop`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    ...(SHOP_ENABLED
+      ? [{ url: `${baseUrl}/shop`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 }]
+      : []),
     { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
   ];
 }

@@ -20,7 +20,6 @@ export function organizationSchema() {
     "@id": ORG_ID,
     name: siteConfig.companyName,
     url: SITE_URL,
-    email: siteConfig.email,
     telephone: siteConfig.phone,
     logo: `${SITE_URL}/images/logo.png`,
     image: `${SITE_URL}/images/logo.png`,

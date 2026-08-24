@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOP_ENABLED } from "@/lib/features";
 import { JsonLd } from "@/components/seo/json-ld";
 import { productListSchema, breadcrumbSchema, OG_IMAGE } from "@/lib/seo";
 import { products } from "@/data/products";
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
     "professional pest control tools",
   ],
   alternates: { canonical: "/shop" },
+  robots: SHOP_ENABLED ? undefined : { index: false, follow: false },
   openGraph: {
     title: "Shop | Urban Pest Solution",
     description:
@@ -29,6 +32,9 @@ export default function ShopLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Storefront is hidden from the public site — see SHOP_ENABLED.
+  if (!SHOP_ENABLED) notFound();
+
   return (
     <>
       <JsonLd

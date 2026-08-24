@@ -2,6 +2,7 @@ import { pestLibrary } from "@/data/pest-library";
 import { trainingSessions } from "@/data/academy";
 import { siteConfig } from "@/data/site-config";
 import { getAllPostMeta, categoryLabel } from "@/lib/blog";
+import { SHOP_ENABLED } from "@/lib/features";
 
 // Serves /llms.txt — a plain-text map of the site for AI crawlers / chatbots.
 // Follows the llms.txt convention (https://llmstxt.org). Generated from site
@@ -20,7 +21,7 @@ export function GET() {
   );
   lines.push("");
   lines.push(
-    `Contact: ${siteConfig.phone} · ${siteConfig.email} · ${siteConfig.address}`
+    `Contact: ${siteConfig.phone} · ${siteConfig.address} · enquiries via ${baseUrl}/contact`
   );
   lines.push("");
 
@@ -29,7 +30,9 @@ export function GET() {
   lines.push(`- [Services](${baseUrl}/services): Pest control services — general, termite, rodent, bed bug, fumigation, mosquito and commercial IPM`);
   lines.push(`- [Commercial Pest Control](${baseUrl}/commercial): Pest management for food & beverage, retail, hospitality, healthcare and more`);
   lines.push(`- [Residential Pest Control](${baseUrl}/residential): Home and family pest protection`);
-  lines.push(`- [Shop](${baseUrl}/shop): Professional pest control products and supplies`);
+  if (SHOP_ENABLED) {
+    lines.push(`- [Shop](${baseUrl}/shop): Professional pest control products and supplies`);
+  }
   lines.push(`- [Contact](${baseUrl}/contact): Request a free consultation or inspection`);
   lines.push("");
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ContactForm } from "@/components/shared/contact-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, MapPin, Clock } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { OG_IMAGE } from "@/lib/seo";
 
@@ -79,22 +79,10 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest-light">
-                      <Mail className="h-5 w-5 text-forest" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-charcoal text-sm">Email</p>
-                      <a
-                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${siteConfig.email}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-forest hover:text-forest-dark"
-                      >
-                        {siteConfig.email}
-                      </a>
-                    </div>
-                  </div>
+                  <p className="text-xs text-slate-mid leading-relaxed border-t border-border/50 pt-4">
+                    Prefer to write to us? Send your enquiry through the form and
+                    it lands straight in our inbox — we reply by email.
+                  </p>
                 </CardContent>
               </Card>
 

@@ -1,10 +1,12 @@
 import { SiteConfig } from "@/types";
+import { SHOP_ENABLED } from "@/lib/features";
 
 export const siteConfig: SiteConfig = {
   companyName: "Urban Pest Solution",
   tagline: "An Environmental Perspective",
   phone: "+92 321 882 2080",
-  email: "info@mail.urbanpestsolution.com",
+  // Public email intentionally omitted — enquiries come through the
+  // contact form (/api/contact), which relays to the team via Resend.
   address: "106-A, Str. 15, State Life Housing Society, Lahore, Pakistan",
   businessHours: [
     { day: "Monday - Friday", hours: "9:00 AM - 6:00 PM" },
@@ -25,7 +27,7 @@ export const siteConfig: SiteConfig = {
     { label: "Pest Library", href: "/library" },
     { label: "Academy", href: "/academy" },
     { label: "Blog", href: "/blog" },
-    { label: "Shop", href: "/shop" },
+    ...(SHOP_ENABLED ? [{ label: "Shop", href: "/shop" }] : []),
     { label: "Contact", href: "/contact" },
   ],
 };
