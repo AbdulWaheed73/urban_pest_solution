@@ -4,7 +4,7 @@ import { SHOP_ENABLED } from "@/lib/features";
 export const siteConfig: SiteConfig = {
   companyName: "Urban Pest Solution",
   tagline: "An Environmental Perspective",
-  phone: "+92 321 882 2080",
+  phone: "+92 300 9718063",
   // Public email intentionally omitted — enquiries come through the
   // contact form (/api/contact), which relays to the team via Resend.
   address: "106-A, Str. 15, State Life Housing Society, Lahore, Pakistan",
@@ -14,10 +14,21 @@ export const siteConfig: SiteConfig = {
     { day: "Sunday", hours: "Closed" },
   ],
   socialLinks: [
-    { platform: "Facebook", url: "#", icon: "Facebook" },
-    { platform: "LinkedIn", url: "#", icon: "Linkedin" },
-    { platform: "Instagram", url: "#", icon: "Instagram" },
-    { platform: "YouTube", url: "#", icon: "Youtube" },
+    {
+      platform: "Facebook",
+      url: "https://www.facebook.com/urbanpestsolutionss",
+      icon: "Facebook",
+    },
+    {
+      platform: "Instagram",
+      url: "https://www.instagram.com/urbanpestsolutionss/",
+      icon: "Instagram",
+    },
+    {
+      platform: "TikTok",
+      url: "https://www.tiktok.com/@urbanpestsolution",
+      icon: "TikTok",
+    },
   ],
   navLinks: [
     { label: "Home", href: "/" },

@@ -1,5 +1,6 @@
 import { siteConfig } from "@/data/site-config";
 import { SITE_URL } from "@/lib/seo";
+import { telHref } from "@/lib/utils";
 
 // Brand palette (mirrors globals.css @theme tokens).
 const BRAND = {
@@ -57,7 +58,7 @@ export function renderBrandedEmail(bodyHtml: string): string {
               <div style="color:${BRAND.charcoal}; font-size:13px; font-weight:700; margin-bottom:6px;">${siteConfig.companyName}</div>
               <div style="color:${BRAND.slate}; font-size:12px; line-height:1.7;">
                 ${escapeHtml(siteConfig.address)}<br/>
-                Phone: <a href="tel:${siteConfig.phone}" style="color:${BRAND.indigo}; text-decoration:none;">${escapeHtml(siteConfig.phone)}</a> &nbsp;&bull;&nbsp;
+                Phone: <a href="${telHref(siteConfig.phone)}" style="color:${BRAND.indigo}; text-decoration:none;">${escapeHtml(siteConfig.phone)}</a> &nbsp;&bull;&nbsp;
                 Web: <a href="${SITE_URL}/contact" style="color:${BRAND.indigo}; text-decoration:none;">urbanpestsolution.com</a>
               </div>
             </td>

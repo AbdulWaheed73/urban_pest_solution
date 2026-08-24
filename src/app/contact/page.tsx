@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Phone, MapPin, Clock } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { OG_IMAGE } from "@/lib/seo";
+import { telHref } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -71,7 +72,7 @@ export default function ContactPage() {
                     <div>
                       <p className="font-medium text-charcoal text-sm">Phone</p>
                       <a
-                        href={`tel:${siteConfig.phone}`}
+                        href={telHref(siteConfig.phone)}
                         className="text-sm text-forest hover:text-forest-dark"
                       >
                         {siteConfig.phone}

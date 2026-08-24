@@ -32,6 +32,7 @@ export function organizationSchema() {
       addressCountry: "PK",
     },
     areaServed: { "@type": "Country", name: "Pakistan" },
+    sameAs: siteConfig.socialLinks.map((s) => s.url),
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Phone, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
-import { cn } from "@/lib/utils";
+import { cn, telHref } from "@/lib/utils";
 import { CartDrawer } from "@/components/shop/cart-drawer";
 import { SHOP_ENABLED } from "@/lib/features";
 
@@ -74,7 +74,7 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden xl:flex shrink-0 items-center gap-1.5">
           <a
-            href={`tel:${siteConfig.phone}`}
+            href={telHref(siteConfig.phone)}
             aria-label={`Call ${siteConfig.phone}`}
             title={siteConfig.phone}
             className="flex h-9 w-9 items-center justify-center rounded-full text-slate-mid hover:text-forest hover:bg-forest-light/60 transition-colors"
@@ -123,7 +123,7 @@ export function Navbar() {
               </div>
               <div className="mt-auto p-6 border-t border-black/5 space-y-4">
                 <a
-                  href={`tel:${siteConfig.phone}`}
+                  href={telHref(siteConfig.phone)}
                   className="flex items-center gap-2.5 text-sm text-slate-mid hover:text-forest transition-colors"
                 >
                   <Phone className="h-4 w-4" />

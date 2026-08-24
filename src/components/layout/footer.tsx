@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
-import { getIcon } from "@/lib/icons";
-import { Globe } from "lucide-react";
+import { telHref } from "@/lib/utils";
+import { SocialIcon } from "@/components/shared/social-icon";
 
 export function Footer() {
   return (
@@ -38,19 +38,19 @@ export function Footer() {
               technology, and years of industry experience.
             </p>
             <div className="flex gap-2">
-              {siteConfig.socialLinks.map((social) => {
-                const SocialIcon = getIcon(social.icon, Globe);
-                return (
-                  <a
-                    key={social.platform}
-                    href={social.url}
-                    aria-label={social.platform}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 hover:bg-forest/50 transition-all duration-300 hover:-translate-y-0.5"
-                  >
-                    <SocialIcon className="h-4 w-4 text-white/60" />
-                  </a>
-                );
-              })}
+              {siteConfig.socialLinks.map((social) => (
+                <a
+                  key={social.platform}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${siteConfig.companyName} on ${social.platform}`}
+                  title={social.platform}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 hover:bg-forest/50 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <SocialIcon name={social.icon} className="h-4 w-4 text-white/60" />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -114,7 +114,7 @@ export function Footer() {
                   <Phone className="h-4 w-4 text-forest" />
                 </div>
                 <a
-                  href={`tel:${siteConfig.phone}`}
+                  href={telHref(siteConfig.phone)}
                   className="text-sm text-white/70 hover:text-forest transition-colors"
                 >
                   {siteConfig.phone}
