@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { QueryProvider } from "@/providers/query-provider";
 import { CartProvider } from "@/providers/cart-provider";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -74,6 +75,7 @@ export default function RootLayout({
             <Navbar />
             <main id="main" className="flex-1">{children}</main>
             <Footer />
+            <WhatsAppButton />
           </CartProvider>
         </QueryProvider>
         {/* Cloudflare Web Analytics */}
