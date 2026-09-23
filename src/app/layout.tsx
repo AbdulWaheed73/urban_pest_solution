@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
+import { CookieBanner } from "@/components/layout/cookie-banner";
 import { QueryProvider } from "@/providers/query-provider";
 import { CartProvider } from "@/providers/cart-provider";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -62,7 +65,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-PK" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <a
           href="#main"
@@ -76,6 +79,8 @@ export default function RootLayout({
             <main id="main" className="flex-1">{children}</main>
             <Footer />
             <WhatsAppButton />
+            <MobileCtaBar />
+            <CookieBanner />
           </CartProvider>
         </QueryProvider>
         {/* Cloudflare Web Analytics */}
@@ -85,6 +90,7 @@ export default function RootLayout({
           data-cf-beacon='{"token": "755bd1917e2b412496939e0123e1a83f"}'
         />
         {/* End Cloudflare Web Analytics */}
+        <Analytics />
       </body>
     </html>
   );

@@ -11,7 +11,8 @@ const PREFILLED_MESSAGE =
  *
  * Sits at z-40 so the mobile nav sheet (z-50) still covers it, and the label
  * only expands from `sm:` up — on touch screens there's no hover, and a
- * permanently expanded pill would crowd the viewport.
+ * permanently expanded pill would crowd the viewport. Below `md:` it sits
+ * above the sticky mobile call/quote bar.
  */
 export function WhatsAppButton() {
   return (
@@ -20,7 +21,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat with ${siteConfig.companyName} on WhatsApp`}
-      className="group fixed bottom-5 right-5 z-40 flex items-center gap-0 rounded-full pb-[env(safe-area-inset-bottom)] outline-none sm:bottom-6 sm:right-6"
+      className="group fixed bottom-20 right-4 z-40 flex items-center gap-0 rounded-full pb-[env(safe-area-inset-bottom)] outline-none md:bottom-6 md:right-6"
     >
       {/* Expanding label — desktop only, grows leftward so it never pushes
           the icon off-screen. */}

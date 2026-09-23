@@ -128,6 +128,14 @@ export function Footer() {
           <p className="text-sm text-white/70">
             &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
+          <nav aria-label="Legal" className="flex gap-5 text-sm">
+            <Link href="/privacy-policy" className="text-white/70 hover:text-forest transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="text-white/70 hover:text-forest transition-colors">
+              Terms &amp; Conditions
+            </Link>
+          </nav>
           <p className="text-xs text-white/55 italic">
             {siteConfig.tagline}
           </p>
