@@ -1,0 +1,19 @@
+# Copy to .dev.vars (gitignored). Loaded by Wrangler for `next dev` bindings and `npm run preview`.
+NEXTJS_ENV=development
+
+# Portal secrets — generate with: openssl rand -hex 32
+SESSION_SECRET=change-me
+PHOTO_HMAC_SECRET=change-me
+CRON_SECRET=change-me
+
+# First admin account created by `npm run db:seed`
+SEED_ADMIN_EMAIL=admin@urbanpestsolution.com
+SEED_ADMIN_PASSWORD=change-me-now
+
+# Existing contact form (Resend)
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=
+
+# Password pepper: mixed into every password hash; a leaked database cannot be cracked without it. Never rotate casually (all passwords would stop working).
+PASSWORD_PEPPER=change-me-generate-with-openssl-rand-hex-32

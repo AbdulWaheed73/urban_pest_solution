@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "urban-pest-solution",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "urban-pest-solution" }],
+  "observability": { "enabled": true },
+  // Custom domains (zone on Cloudflare). Wrangler creates/updates the DNS records on deploy.
+  "routes": [
+    { "pattern": "urbanpestsolution.com", "custom_domain": true },
+    { "pattern": "www.urbanpestsolution.com", "custom_domain": true }
+  ],
+
+  // ---- Portal bindings -------------------------------------------------
+  // Production resource IDs (account 8053cc7e…). Local dev uses Wrangler emulation regardless of these.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ups-portal",
+      "database_id": "d11c81a3-f988-4355-b31b-5c850fe83ff0",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "ups-files" },
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ups-next-cache" }
+  ],
+  "kv_namespaces": [{ "binding": "TOKENS", "id": "7ab564c2b8b24555b6efd25ca07f2532" }],
+  "queues": {
+    "producers": [{ "binding": "PHOTO_QUEUE", "queue": "ups-photo-queue" }],
+    "consumers": [
+      {
+        "queue": "ups-photo-queue",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 3
+      }
+    ]
+  },
+  // UTC. Every 15 min: auto-close stale visits. 18:30 UTC = 23:30 Asia/Karachi: daily attendance + overdue.
+  "triggers": { "crons": ["*/15 * * * *", "30 18 * * *"] }
+}
