@@ -14,7 +14,12 @@ export interface GpsSample {
 
 export const TARGET_SAMPLES = 5;
 export const MIN_SAMPLES = 3;
-export const SAMPLING_TIMEOUT_MS = 20_000;
+/** Once MIN_SAMPLES are in and the best fix is at least this good, stop sampling and move on. */
+export const GOOD_ENOUGH_ACCURACY_M = 50;
+/** How often to ask for a fresh fix (iOS only fires watchPosition on movement). */
+export const GPS_POLL_MS = 1_000;
+/** After this long without a usable fix, offer "Continue without location". */
+export const SAMPLING_TIMEOUT_MS = 12_000;
 export const MIN_MOTION_READINGS = 5;
 export const QR_PREFIX = "UPS1.";
 

@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useNow } from "@/hooks/portal/use-me";
 import {
+  GOOD_ENOUGH_ACCURACY_M,
+  GPS_POLL_MS,
   MIN_SAMPLES,
   SAMPLING_TIMEOUT_MS,
   TARGET_SAMPLES,
@@ -104,12 +106,16 @@ export function LocatingStep({ fixture = false }: { fixture?: boolean }) {
       if (st.samples.length >= TARGET_SAMPLES) return;
       seen.add(p.timestamp);
       st.addSample(positionToSample(p));
-      if (useCheckinStore.getState().samples.length >= TARGET_SAMPLES) {
+      const after = summariseSamples(useCheckinStore.getState().samples);
+      const enough =
+        after.count >= TARGET_SAMPLES ||
+        (after.count >= MIN_SAMPLES && after.bestAccuracy !== null && after.bestAccuracy <= GOOD_ENOUGH_ACCURACY_M);
+      if (enough) {
         stopGps();
-        // Brief pause so the 5/5 state is visible, then move on.
+        // Brief pause so the final count is visible, then move on.
         advanceRef.current = setTimeout(() => {
           if (!cancelled) useCheckinStore.getState().setStep("camera");
-        }, 700);
+        }, 500);
       }
     };
     const onErr = (e: GeolocationPositionError) => {
@@ -135,7 +141,7 @@ export function LocatingStep({ fixture = false }: { fixture?: boolean }) {
       tick = setInterval(() => setElapsed(Date.now() - start), 250);
       watchId = navigator.geolocation.watchPosition(onFix, onErr, GEO_OPTIONS);
       // iOS only fires watchPosition on movement; poll so a still phone still yields samples.
-      poll = setInterval(() => navigator.geolocation.getCurrentPosition(onFix, onErr, GEO_OPTIONS), 2500);
+      poll = setInterval(() => navigator.geolocation.getCurrentPosition(onFix, onErr, GEO_OPTIONS), GPS_POLL_MS);
     })();
 
     return () => {
@@ -194,7 +200,7 @@ export function LocatingStep({ fixture = false }: { fixture?: boolean }) {
           </Progress>
           <div className="flex justify-between text-sm text-muted-foreground tabular-nums">
             <span>
-              {Math.min(count, TARGET_SAMPLES)} of {TARGET_SAMPLES} readings
+              {Math.min(count, MIN_SAMPLES)} of {MIN_SAMPLES} readings
             </span>
             <span>{Math.floor(elapsed / 1000)}s</span>
           </div>

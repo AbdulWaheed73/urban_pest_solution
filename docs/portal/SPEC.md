@@ -105,7 +105,7 @@ KV namespace `TOKENS`: check-in challenges (`chal:<nonce>` → JSON, TTL 120s) a
 ### 5.2 Check-in / check-out (employee)
 1. `/me` lists today's (Asia/Karachi) assignments with Check In / Check Out buttons.
 2. `POST /api/portal/check/challenge` { assignmentId, type } → server verifies session, device (see 5.1), assignment active today, and for `in` no open visit / for `out` an open visit exists. Writes KV `chal:<nonce>` = { employeeId, assignmentId, type, deviceHash, issuedAt } TTL 120s. Returns { nonce, expiresAt }.
-3. Client samples `navigator.geolocation` 5× over ~15s with `enableHighAccuracy`, records `DeviceMotion` variance if permitted, then opens in-page `getUserMedia` camera (rear). Employee frames the sticker. Capture to canvas at max 1600px long edge, JPEG q0.82. Decode QR locally with `jsqr` for instant feedback ("Site QR detected").
+3. Client samples `navigator.geolocation` with `enableHighAccuracy` (polling 1/s) and moves on as soon as 3 fixes with ≤50 m accuracy are in (max 5, ~3–6s on a phone; after 12s the employee may continue without location), records `DeviceMotion` variance if permitted, then opens in-page `getUserMedia` camera (rear). Employee frames the sticker. Capture to canvas at max 1600px long edge, JPEG q0.82. Decode QR locally with `jsqr` for instant feedback ("Site QR detected").
 4. `POST /api/portal/check/submit` multipart: nonce, samples JSON, qrPayload, clientTime, photo blob. Server, in order:
    - Reject if `Content-Length` > 4.5 MB (413). Parse with `request.formData()` (buffered; Workers cannot stream multipart parts).
    - KV challenge must exist and match session employee, assignment, type and device hash; else 401/409 with no rows written. Delete the KV key (best effort).
