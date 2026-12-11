@@ -42,10 +42,10 @@ export default function PrivacyPolicyPage() {
       </p>
       <p>
         <strong>Usage information.</strong> We use privacy-friendly analytics
-        (Cloudflare Web Analytics and Vercel Analytics) to understand how many people
-        visit the site and which pages they view. These tools collect aggregated data
-        such as page URLs, referring site, country, browser and device type. They do
-        not use cookies and do not identify you personally.
+        (Cloudflare Web Analytics) to understand how many people
+        visit the site and which pages they view. This tool collects aggregated data
+        such as page URLs, referring site, country, browser and device type. It does
+        not use cookies and does not identify you personally.
       </p>
 
       <h2>How we use your information</h2>
@@ -62,8 +62,7 @@ export default function PrivacyPolicyPage() {
         website:
       </p>
       <ul>
-        <li><strong>Vercel</strong> — hosts the website and provides visitor analytics.</li>
-        <li><strong>Cloudflare</strong> — provides visitor analytics.</li>
+        <li><strong>Cloudflare</strong> — hosts the website and provides visitor analytics.</li>
         <li><strong>Resend</strong> — delivers contact-form messages to our inbox and sends your confirmation email.</li>
         <li><strong>WhatsApp (Meta)</strong> — if you choose to chat with us through the WhatsApp button.</li>
       </ul>

@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 const STORAGE_KEY = "ups-cookie-notice-dismissed";
 
 /**
- * Cookie notice. The site sets no tracking cookies — both analytics tools
- * (Cloudflare Web Analytics, Vercel Analytics) are cookie-free — so this is
+ * Cookie notice. The site sets no tracking cookies — the analytics tool
+ * (Cloudflare Web Analytics) is cookie-free — so this is
  * an informational notice with a single dismiss, not a consent gate.
  * If a cookie-based tool is ever added (e.g. Google Analytics, Meta Pixel),
  * it must only load after an explicit "Accept" here.

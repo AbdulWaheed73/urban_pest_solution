@@ -93,3 +93,6 @@ export default async function BlogOpengraphImage({
     { ...size }
   );
 }
+
+// No filesystem on Cloudflare Workers: unknown slugs must 404 at build-time knowledge, not read content/ at runtime.
+export const dynamicParams = false;

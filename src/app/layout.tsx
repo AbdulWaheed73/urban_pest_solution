@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 import { Inter } from "next/font/google";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import { WhatsAppButton } from "@/components/layout/whatsapp-button";
-import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
-import { CookieBanner } from "@/components/layout/cookie-banner";
 import { QueryProvider } from "@/providers/query-provider";
-import { CartProvider } from "@/providers/cart-provider";
-import { JsonLd } from "@/components/seo/json-ld";
-import { organizationSchema, websiteSchema } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -58,6 +49,11 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Minimal root layout shared by the public site and the operations portal.
+ * Site chrome lives in `(marketing)/layout.tsx`; portal shells live under
+ * `(portal)/`. Keep this file free of anything role- or section-specific.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -65,32 +61,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-PK" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+      <body className="min-h-full flex flex-col">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
         >
           Skip to content
         </a>
-        <QueryProvider>
-          <CartProvider>
-            <Navbar />
-            <main id="main" className="flex-1">{children}</main>
-            <Footer />
-            <WhatsAppButton />
-            <MobileCtaBar />
-            <CookieBanner />
-          </CartProvider>
-        </QueryProvider>
-        {/* Cloudflare Web Analytics */}
-        <Script
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "755bd1917e2b412496939e0123e1a83f"}'
-        />
-        {/* End Cloudflare Web Analytics */}
-        <Analytics />
+        <QueryProvider>{children}</QueryProvider>
+        {/* Cloudflare Web Analytics (production only: the beacon fails CORS on localhost) */}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "755bd1917e2b412496939e0123e1a83f"}'
+          />
+        )}
       </body>
     </html>
   );
